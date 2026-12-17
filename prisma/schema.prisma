@@ -1,0 +1,144 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AdminRole {
+  ADMIN
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model AdminUser {
+  id           String         @id @default(uuid()) @db.Uuid
+  name         String?
+  email        String         @unique
+  passwordHash String
+  role         AdminRole      @default(ADMIN)
+  isActive     Boolean        @default(true)
+  activities   Activity[]
+  albums       GalleryAlbum[]
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  @@index([isActive])
+}
+
+model ActivityCategory {
+  id         String         @id @default(uuid()) @db.Uuid
+  nameMy     String
+  nameEn     String?
+  slug       String         @unique
+  isActive   Boolean        @default(true)
+  activities Activity[]
+  albums     GalleryAlbum[]
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+
+  @@index([isActive])
+}
+
+model Activity {
+  id            String           @id @default(uuid()) @db.Uuid
+  titleMy       String
+  titleEn       String?
+  slug          String           @unique
+  descriptionMy String
+  descriptionEn String?
+  summaryMy     String?
+  summaryEn     String?
+  eventDate     DateTime?
+  participants  String?
+  status        ContentStatus    @default(DRAFT)
+  isFeatured    Boolean          @default(false)
+  categoryId    String           @db.Uuid
+  coverImageId  String?          @unique @db.Uuid
+  createdById   String           @db.Uuid
+  publishedAt   DateTime?
+  category      ActivityCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  coverImage    ActivityImage?   @relation("ActivityCover", fields: [coverImageId], references: [id], onDelete: SetNull)
+  createdBy     AdminUser        @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  images        ActivityImage[]  @relation("ActivityImages")
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  @@index([status])
+  @@index([eventDate])
+  @@index([status, eventDate])
+  @@index([status, isFeatured])
+  @@index([categoryId])
+  @@index([createdById])
+}
+
+model ActivityImage {
+  id             String    @id @default(uuid()) @db.Uuid
+  activityId     String    @db.Uuid
+  publicId       String    @unique
+  assetId        String?
+  secureUrl      String?
+  altTextMy      String?
+  altTextEn      String?
+  captionMy      String?
+  captionEn      String?
+  width          Int?
+  height         Int?
+  format         String?
+  sortOrder      Int       @default(0)
+  activity       Activity  @relation("ActivityImages", fields: [activityId], references: [id], onDelete: Cascade)
+  usedAsCoverFor Activity? @relation("ActivityCover")
+  createdAt      DateTime  @default(now())
+
+  @@index([activityId, sortOrder])
+}
+
+model GalleryAlbum {
+  id            String            @id @default(uuid()) @db.Uuid
+  titleMy       String
+  titleEn       String?
+  slug          String            @unique
+  descriptionMy String?
+  descriptionEn String?
+  status        ContentStatus     @default(DRAFT)
+  coverImageId  String?           @unique @db.Uuid
+  categoryId    String?           @db.Uuid
+  createdById   String            @db.Uuid
+  publishedAt   DateTime?
+  coverImage    GalleryImage?     @relation("GalleryAlbumCover", fields: [coverImageId], references: [id], onDelete: SetNull)
+  category      ActivityCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  createdBy     AdminUser         @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  images        GalleryImage[]    @relation("GalleryAlbumImages")
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  @@index([status, publishedAt])
+  @@index([categoryId])
+  @@index([createdById])
+}
+
+model GalleryImage {
+  id             String        @id @default(uuid()) @db.Uuid
+  albumId        String        @db.Uuid
+  publicId       String        @unique
+  assetId        String?
+  secureUrl      String?
+  altTextMy      String?
+  altTextEn      String?
+  captionMy      String?
+  captionEn      String?
+  width          Int?
+  height         Int?
+  format         String?
+  sortOrder      Int
+  album          GalleryAlbum  @relation("GalleryAlbumImages", fields: [albumId], references: [id], onDelete: Cascade)
+  usedAsCoverFor GalleryAlbum? @relation("GalleryAlbumCover")
+  createdAt      DateTime      @default(now())
+
+  @@index([albumId, sortOrder])
+}
