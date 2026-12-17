@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  background: #f7f7f5;
+  color: #20231f;
+}
+
+body {
+  margin: 0;
+  font-family: "Myanmar Text", "Padauk", sans-serif;
+}
