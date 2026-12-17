@@ -1,5 +1,121 @@
 {
   "Site": {
     "name": "Nickel Monastic Education Centre"
+  },
+  "Public": {
+    "brand": "Nickel Monastic Education Centre",
+    "navigation": "Public navigation",
+    "nav": {
+      "home": "Home",
+      "about": "About",
+      "activities": "Activities",
+      "gallery": "Gallery",
+      "contact": "Contact"
+    },
+    "hero": {
+      "eyebrow": "WELCOME TO",
+      "description": "We warmly welcome you to our school, where Buddhist values and quality education go hand in hand.",
+      "about": "About Our School",
+      "activities": "Explore Activities",
+      "imageAlt": "Nickel Monastic Education Centre campus and community"
+    },
+    "about": {
+      "index": "03 / ABOUT THE SCHOOL",
+      "title": "About Our School",
+      "description": "A brief introduction about the school's history, educational mission and values.",
+      "readMore": "Read More",
+      "imageAlt": "Nickel Monastic Education Centre school building"
+    },
+    "featured": {
+      "index": "04 / HIGHLIGHTS",
+      "title": "Featured Activities",
+      "description": "Important events and activities from our school",
+      "viewDetails": "View Details"
+    },
+    "latest": {
+      "index": "05 / RECENT UPDATES",
+      "title": "Latest Activities",
+      "description": "Recently published activities and news",
+      "viewAll": "View All Activities"
+    },
+    "gallery": {
+      "index": "06 / GALLERY PREVIEW",
+      "title": "Our Gallery",
+      "viewAll": "View Full Gallery",
+      "imageAlt": "School gallery image {number}"
+    },
+    "contact": {
+      "index": "07 / CONTACT",
+      "title": "Get in Touch With Us",
+      "description": "We welcome you to contact our school for more information.",
+      "button": "Contact Us"
+    },
+    "footer": {
+      "quickLinks": "Quick Links",
+      "contact": "Contact Information",
+      "address": "Address",
+      "phone": "Phone",
+      "email": "Email",
+      "pending": "TBD",
+      "copyright": "All rights reserved."
+    }
+  },
+  "Public": {
+    "brand": "Nickel Monastic Education Centre",
+    "navigation": "Public navigation",
+    "nav": {
+      "home": "Home",
+      "about": "About",
+      "activities": "Activities",
+      "gallery": "Gallery",
+      "contact": "Contact"
+    },
+    "hero": {
+      "eyebrow": "WELCOME TO",
+      "description": "We warmly welcome you to our school, where Buddhist values and quality education go hand in hand.",
+      "about": "About Our School",
+      "activities": "Explore Activities",
+      "imageAlt": "Nickel Monastic Education Centre campus and community"
+    },
+    "about": {
+      "index": "03 / ABOUT THE SCHOOL",
+      "title": "About Our School",
+      "description": "A brief introduction about the school's history, educational mission and values.",
+      "readMore": "Read More",
+      "imageAlt": "Nickel Monastic Education Centre school building"
+    },
+    "featured": {
+      "index": "04 / HIGHLIGHTS",
+      "title": "Featured Activities",
+      "description": "Important events and activities from our school",
+      "viewDetails": "View Details"
+    },
+    "latest": {
+      "index": "05 / RECENT UPDATES",
+      "title": "Latest Activities",
+      "description": "Recently published activities and news",
+      "viewAll": "View All Activities"
+    },
+    "gallery": {
+      "index": "06 / GALLERY PREVIEW",
+      "title": "Our Gallery",
+      "viewAll": "View Full Gallery",
+      "imageAlt": "School gallery image {number}"
+    },
+    "contact": {
+      "index": "07 / CONTACT",
+      "title": "Get in Touch With Us",
+      "description": "We welcome you to contact our school for more information.",
+      "button": "Contact Us"
+    },
+    "footer": {
+      "quickLinks": "Quick Links",
+      "contact": "Contact Information",
+      "address": "Address",
+      "phone": "Phone",
+      "email": "Email",
+      "pending": "TBD",
+      "copyright": "All rights reserved."
+    }
   }
 }

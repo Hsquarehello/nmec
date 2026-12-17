@@ -22,6 +22,7 @@
     "@prisma/adapter-neon": "7.10.1",
     "@prisma/client": "7.10.1",
     "dotenv": "18.0.10",
+    "motion": "15.0.3",
     "next": "16.5.2",
     "next-intl": "4.17.3",
     "react": "19.3.1",
