@@ -3,12 +3,22 @@ import { Link } from "@/i18n/navigation";
 import { locale as getRootLocale } from "next/root-params";
 import en from "@/../messages/en.json";
 import my from "@/../messages/my.json";
+import {
+  PublicMobileNavigation,
+  PublicNavigation,
+} from "@/components/layout/public-navigation";
+
+type Locale = "en" | "my";
 
 export default async function PublicLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const locale = await getRootLocale();
-  const copy = locale === "my" ? my.Public : en.Public;
+  if (locale !== "en" && locale !== "my") {
+    throw new Error(`Unsupported public locale: ${locale}`);
+  }
+  const currentLocale: Locale = locale;
+  const copy = currentLocale === "my" ? my.Public : en.Public;
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -18,37 +28,9 @@ export default async function PublicLayout({
             <Image src="/images/school-icon.png" alt="" width={52} height={48} className="h-12 w-[52px] object-contain" />
             <span className="public-brand-name max-w-[150px] text-base font-bold leading-5">{copy.brand}</span>
           </Link>
-          <nav className="hidden items-center gap-4 md:flex lg:gap-7" aria-label={copy.navigation}>
-            <Link className="nav-link nav-link-active" href="/">{copy.nav.home}</Link>
-            <Link className="nav-link" href="/about">{copy.nav.about}</Link>
-            <Link className="nav-link" href="/activities">{copy.nav.activities}</Link>
-            <Link className="nav-link" href="/gallery">{copy.nav.gallery}</Link>
-            <Link className="nav-link" href="/contact">{copy.nav.contact}</Link>
-            <Link
-              href="/"
-              locale={locale === "my" ? "en" : "my"}
-              className="flex h-10 w-[71px] items-center justify-center border border-[var(--nmec-border)] text-sm font-semibold"
-            >
-              {locale === "my" ? "English" : "မြန်မာ"}
-            </Link>
-          </nav>
-          <nav className="md:hidden" aria-label={copy.navigation}>
-            <Link
-              href="/"
-              locale={locale === "my" ? "en" : "my"}
-              className="flex h-10 w-[71px] items-center justify-center border border-[var(--nmec-border)] text-sm font-semibold"
-            >
-              {locale === "my" ? "English" : "မြန်မာ"}
-            </Link>
-          </nav>
+          <PublicNavigation locale={currentLocale} copy={copy} />
         </div>
-        <nav className="grid h-12 grid-cols-5 px-6 md:hidden" aria-label={copy.navigation}>
-          <Link className="mobile-nav-link mobile-nav-active" href="/">{copy.nav.home}</Link>
-          <Link className="mobile-nav-link" href="/about">{copy.nav.about}</Link>
-          <Link className="mobile-nav-link" href="/activities">{copy.nav.activities}</Link>
-          <Link className="mobile-nav-link" href="/gallery">{copy.nav.gallery}</Link>
-          <Link className="mobile-nav-link" href="/contact">{copy.nav.contact}</Link>
-        </nav>
+        <PublicMobileNavigation copy={copy} />
       </header>
       <main className="flex-1">{children}</main>
       <footer className="bg-[var(--nmec-footer-bg)] text-[var(--nmec-footer-text)]">

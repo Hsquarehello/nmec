@@ -1,0 +1,256 @@
+import { render, screen, within } from "@testing-library/react";
+import { beforeEach, describe, expect, it } from "vitest";
+import HomePage from "@/app/[locale]/(public)/page";
+import AboutPage from "@/app/[locale]/(public)/about/page";
+import PublicLayout from "@/app/[locale]/(public)/layout";
+import en from "@/../messages/en.json";
+import my from "@/../messages/my.json";
+import { testContext } from "@/test/test-context";
+
+async function renderPublicPage(page: () => Promise<React.ReactNode>) {
+  const children = await page();
+  render(await PublicLayout({ children }));
+}
+
+describe("public home page", () => {
+  beforeEach(() => {
+    testContext.locale = "en";
+  });
+
+  it("renders the homepage sections, featured content, and primary links", async () => {
+    await renderPublicPage(HomePage);
+
+    expect(
+      within(screen.getByRole("main")).getAllByRole("heading", { level: 1 }),
+    ).toHaveLength(1);
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: en.Public.brand,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: en.Public.about.title }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: en.Public.featured.title }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: en.Public.latest.title }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: en.Public.gallery.title }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: en.Public.contact.title }),
+    ).toBeInTheDocument();
+
+    const articles = screen.getAllByRole("article");
+    expect(articles).toHaveLength(3);
+    for (const article of articles) {
+      expect(
+        within(article).getByRole("heading", { level: 3 }),
+      ).toBeInTheDocument();
+    }
+    expect(
+      screen.getByRole("link", { name: /About Our School/ }),
+    ).toHaveAttribute("href", "/en/about");
+    expect(
+      screen.getByRole("link", { name: /Explore Activities/ }),
+    ).toHaveAttribute("href", "/en/activities");
+    expect(
+      screen.getByRole("link", { name: /Contact Us/ }),
+    ).toHaveAttribute("href", "/en/contact");
+  });
+
+  it("provides descriptive text alternatives and responsive image sizes", async () => {
+    await renderPublicPage(HomePage);
+
+    expect(
+      screen.getByRole("img", {
+        name: en.Public.hero.imageAlt,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", {
+        name: en.Public.about.imageAlt,
+      }),
+    ).toBeInTheDocument();
+    for (const number of [1, 2, 3]) {
+      expect(
+        screen.getByRole("img", {
+          name: en.Public.gallery.imageAlt.replace("{number}", String(number)),
+        }),
+      ).toBeInTheDocument();
+    }
+    expect(screen.getAllByRole("img")).toHaveLength(5);
+
+    const responsiveImage = screen.getByRole("img", {
+      name: en.Public.about.imageAlt,
+    });
+    expect(responsiveImage).toHaveAttribute(
+      "sizes",
+      expect.stringContaining("(max-width: 1023px)"),
+    );
+    expect(responsiveImage).toHaveAttribute(
+      "sizes",
+      expect.stringContaining("(max-width: 1279px)"),
+    );
+  });
+
+  it("localizes homepage UI copy and footer content in Myanmar", async () => {
+    testContext.locale = "my";
+    await renderPublicPage(HomePage);
+
+    expect(screen.getByText(my.Public.hero.description)).toBeInTheDocument();
+    expect(screen.getByText(my.Public.about.description)).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: my.Public.featured.title }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(my.Public.latest.description)).toBeInTheDocument();
+    expect(screen.getByText(my.Public.gallery.title)).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: my.Public.contact.title }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("contentinfo"),
+    ).toHaveTextContent(my.Public.footer.contact);
+  });
+});
+
+describe("public About page", () => {
+  beforeEach(() => {
+    testContext.locale = "en";
+  });
+
+  it("renders each requested About section with school-content placeholders", async () => {
+    await renderPublicPage(AboutPage);
+
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: en.Public.aboutPage.hero.title,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      within(screen.getByRole("main")).getAllByRole("heading", { level: 1 }),
+    ).toHaveLength(1);
+
+    for (const section of [
+      en.Public.aboutPage.history,
+      en.Public.aboutPage.purpose,
+      en.Public.aboutPage.approach,
+      en.Public.aboutPage.strengths,
+    ]) {
+      expect(
+        screen.getByRole("heading", { level: 2, name: section.title }),
+      ).toBeInTheDocument();
+    }
+
+    expect(
+      screen.getByRole("heading", {
+        level: 3,
+        name: en.Public.aboutPage.purpose.mission.title,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        level: 3,
+        name: en.Public.aboutPage.purpose.vision.title,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        level: 3,
+        name: en.Public.aboutPage.strengths.school.title,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        level: 3,
+        name: en.Public.aboutPage.strengths.facilities.title,
+      }),
+    ).toBeInTheDocument();
+
+    const main = within(screen.getByRole("main"));
+    for (const description of [
+      en.Public.aboutPage.history.description,
+      en.Public.aboutPage.purpose.mission.description,
+      en.Public.aboutPage.purpose.vision.description,
+      en.Public.aboutPage.approach.description,
+      en.Public.aboutPage.strengths.school.description,
+      en.Public.aboutPage.strengths.facilities.description,
+    ]) {
+      expect(main.getByText(description)).toBeInTheDocument();
+    }
+    expect(main.queryByText("TBD")).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("img", {
+        name: en.Public.aboutPage.history.imageAlt,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", {
+        name: en.Public.aboutPage.approach.imageAlt,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      main.getByRole("link", { name: /Contact Us/ }),
+    ).toHaveAttribute("href", "/en/contact");
+  });
+
+  it("renders Myanmar About copy and meaningful image alternatives", async () => {
+    testContext.locale = "my";
+    await renderPublicPage(AboutPage);
+
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: my.Public.aboutPage.hero.title,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      within(screen.getByRole("main")).getAllByRole("heading", { level: 1 }),
+    ).toHaveLength(1);
+    expect(
+      screen.getByRole("heading", {
+        level: 2,
+        name: my.Public.aboutPage.history.title,
+      }),
+    ).toBeInTheDocument();
+    for (const description of [
+      my.Public.aboutPage.history.description,
+      my.Public.aboutPage.purpose.mission.description,
+      my.Public.aboutPage.purpose.vision.description,
+      my.Public.aboutPage.approach.description,
+      my.Public.aboutPage.strengths.school.description,
+      my.Public.aboutPage.strengths.facilities.description,
+    ]) {
+      expect(screen.getByText(description)).toBeInTheDocument();
+    }
+    expect(
+      screen.getByRole("img", {
+        name: my.Public.aboutPage.history.imageAlt,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", {
+        name: my.Public.aboutPage.approach.imageAlt,
+      }),
+    ).toBeInTheDocument();
+  });
+});
+
+describe("public page translations", () => {
+  it("keeps English and Myanmar homepage and About keys aligned", () => {
+    const flattenKeys = (value: object, prefix = ""): string[] =>
+      Object.entries(value).flatMap(([key, child]) => {
+        const path = prefix ? `${prefix}.${key}` : key;
+        return child !== null && typeof child === "object"
+          ? flattenKeys(child, path)
+          : [path];
+      });
+
+    expect(flattenKeys(en.Public).sort()).toEqual(flattenKeys(my.Public).sort());
+  });
+});
