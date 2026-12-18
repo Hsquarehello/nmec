@@ -13,12 +13,12 @@ export default async function PublicLayout({
   return (
     <div className="flex min-h-screen flex-col">
       <header className="bg-[var(--nmec-paper)]">
-        <div className="mx-auto flex h-[54px] max-w-[1216px] items-center justify-between px-6 md:h-20 xl:px-0">
+        <div className="public-header-inner mx-auto flex h-[54px] max-w-[1216px] items-center justify-between px-6 md:h-20 xl:px-0">
           <Link href="/" className="flex items-center gap-3" aria-label={copy.brand}>
             <Image src="/images/school-icon.png" alt="" width={52} height={48} className="h-12 w-[52px] object-contain" />
-            <span className="max-w-[150px] text-base font-bold leading-5">{copy.brand}</span>
+            <span className="public-brand-name max-w-[150px] text-base font-bold leading-5">{copy.brand}</span>
           </Link>
-          <nav className="hidden items-center gap-7 md:flex" aria-label={copy.navigation}>
+          <nav className="hidden items-center gap-4 md:flex lg:gap-7" aria-label={copy.navigation}>
             <Link className="nav-link nav-link-active" href="/">{copy.nav.home}</Link>
             <Link className="nav-link" href="/about">{copy.nav.about}</Link>
             <Link className="nav-link" href="/activities">{copy.nav.activities}</Link>
@@ -53,7 +53,7 @@ export default async function PublicLayout({
       <main className="flex-1">{children}</main>
       <footer className="bg-[var(--nmec-footer-bg)] text-[var(--nmec-footer-text)]">
         <div className="mx-auto max-w-[1216px] px-6 pb-8 pt-12 xl:px-0">
-          <div className="grid gap-10 md:grid-cols-[455px_290px_375px] md:gap-12">
+          <div className="grid gap-10 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)_minmax(0,1fr)] md:gap-8 xl:grid-cols-[455px_290px_375px] xl:gap-12">
             <div>
               <p className="text-lg font-bold">{copy.brand}</p>
             </div>

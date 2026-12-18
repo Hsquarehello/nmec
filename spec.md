@@ -168,6 +168,7 @@ Requirements:
 - Contact call-to-action
 - Localized footer
 - Loading and error states
+- Responsive homepage layout: on mobile, stack the About content and show one-column featured cards and a two-column gallery whose first image spans both columns; at 768–1023px, retain page gutters, stack the About image and copy, show two-column featured cards and a two-column gallery with the first image spanning the row, and keep footer columns fluid; from 1024px, use two-column About, three-column featured cards and gallery, with the existing wider spacing applied at larger desktop widths.
 
 Acceptance criteria:
 

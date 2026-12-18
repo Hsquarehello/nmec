@@ -21,32 +21,32 @@ export default async function HomePage() {
       <PublicHero copy={{ brand: copy.brand, hero: copy.hero }} />
 
       <section className="bg-[var(--nmec-paper)]">
-        <div className="mx-auto grid max-w-[1216px] gap-6 px-6 py-10 md:grid-cols-[568px_576px] md:gap-16 md:px-0 md:py-[76px]">
+        <div className="mx-auto grid max-w-[1216px] gap-6 px-6 py-10 lg:grid-cols-2 xl:gap-16 xl:px-0 xl:py-[76px]">
           <PublicReveal className="public-image relative h-[190px] md:h-[304px]">
-            <Image src="/images/home-about.png" alt={copy.about.imageAlt} fill sizes="(max-width: 768px) 342px, 568px" className="object-cover" />
+            <Image src="/images/home-about.png" alt={copy.about.imageAlt} fill sizes="(max-width: 1023px) calc(100vw - 3rem), (max-width: 1279px) 50vw, 576px" className="object-cover" />
           </PublicReveal>
-          <PublicReveal className="md:flex md:flex-col md:justify-center" delay={0.08}>
+          <PublicReveal className="lg:flex lg:flex-col lg:justify-center" delay={0.08}>
             <p className="section-index">{copy.about.index}</p>
             <h2 className="mt-2 text-[34px] font-bold leading-tight md:mt-4 md:text-[44px]">{copy.about.title}</h2>
             <p className="mt-4 max-w-[450px] text-sm leading-6 text-[var(--nmec-muted)] md:text-base">{copy.about.description}</p>
-            <Link className="outline-button mt-6 md:mt-8" href="/about">{copy.about.readMore} <span aria-hidden="true">→</span></Link>
+            <Link className="outline-button inline-flex w-fit mt-6 md:mt-8" href="/about">{copy.about.readMore} <span aria-hidden="true">→</span></Link>
           </PublicReveal>
         </div>
       </section>
 
       <section className="bg-[var(--nmec-cream)]">
-        <div className="mx-auto max-w-[1216px] px-6 py-10 md:px-0 md:py-[72px]">
+        <div className="mx-auto max-w-[1216px] px-6 py-10 md:py-[72px] xl:px-0">
           <PublicReveal>
             <p className="section-index">{copy.featured.index}</p>
             <h2 className="mt-2 text-[34px] font-bold leading-tight md:mt-4 md:text-[44px]">{copy.featured.title}</h2>
             <p className="mt-3 text-sm text-[var(--nmec-muted)] md:text-base">{copy.featured.description}</p>
           </PublicReveal>
-          <div className="mt-8 grid gap-4 md:grid-cols-3 md:gap-6">
+          <div className="mt-8 grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
             {featuredActivities.map((activity, index) => (
               <PublicReveal key={activity.title} className="h-full" delay={index * 0.08}>
                 <article className="public-card h-full overflow-hidden border bg-[var(--nmec-paper)]">
                   <div className="relative h-[146px] md:h-[180px]">
-                    <Image src="/images/hero.png" alt="" fill sizes="(max-width: 768px) 342px, 389px" className="object-cover" />
+                    <Image src="/images/hero.png" alt="" fill sizes="(max-width: 767px) calc(100vw - 3rem), (max-width: 1023px) calc((100vw - 4.5rem) / 2), (max-width: 1279px) calc((100vw - 6rem) / 3), 389px" className="object-cover" />
                   </div>
                   <div className="p-4 md:p-6">
                     <p className="text-xs text-[var(--nmec-muted)]">{activity.date}</p>
@@ -64,13 +64,13 @@ export default async function HomePage() {
       </section>
 
       <section className="bg-[var(--nmec-paper)]">
-        <PublicReveal className="mx-auto max-w-[1216px] px-6 py-10 md:px-0 md:py-[72px]">
+        <PublicReveal className="mx-auto max-w-[1216px] px-6 py-10 md:py-[72px] xl:px-0">
           <p className="section-index">{copy.latest.index}</p>
           <h2 className="mt-2 text-[34px] font-bold leading-tight md:mt-4 md:text-[44px]">{copy.latest.title}</h2>
           <p className="mt-3 text-sm text-[var(--nmec-muted)]">{copy.latest.description}</p>
           <div className="mt-8 border-y border-[var(--nmec-border)]">
             {featuredActivities.map((activity, index) => (
-              <Link key={activity.title} href="/activities" className="public-list-row flex items-center gap-3 border-b border-[var(--nmec-border)] px-2 py-3 last:border-b-0 md:h-[76px] md:gap-6">
+              <Link key={activity.title} href="/activities" className="public-list-row flex items-center gap-3 border-b border-[var(--nmec-border)] px-2 py-3 last:border-b-0 md:min-h-[76px] md:gap-4 xl:gap-6">
                 <span className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full border border-[var(--nmec-border)] bg-[var(--nmec-cream)] text-xs font-bold text-[var(--nmec-forest)] md:h-[46px] md:w-[46px]">
                   {String(index + 1).padStart(2, "0")}
                 </span>
@@ -81,12 +81,12 @@ export default async function HomePage() {
               </Link>
             ))}
           </div>
-          <Link className="outline-button mt-6" href="/activities">{copy.latest.viewAll} <span aria-hidden="true">→</span></Link>
+          <Link className="outline-button inline-flex w-fit mt-6" href="/activities">{copy.latest.viewAll} <span aria-hidden="true">→</span></Link>
         </PublicReveal>
       </section>
 
       <section className="bg-[var(--nmec-cream)]">
-        <div className="mx-auto max-w-[1216px] px-6 py-10 md:px-0 md:py-[72px]">
+        <div className="mx-auto max-w-[1216px] px-6 py-10 md:py-[72px] xl:px-0">
           <PublicReveal className="flex items-end justify-between">
             <div>
               <p className="section-index">{copy.gallery.index}</p>
@@ -94,23 +94,31 @@ export default async function HomePage() {
             </div>
             <Link className="outline-button hidden md:flex" href="/gallery">{copy.gallery.viewAll} <span aria-hidden="true">→</span></Link>
           </PublicReveal>
-          <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6">
+          <div className="mt-8 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-3 lg:gap-6">
             {[1, 2, 3].map((item) => (
               <PublicReveal
                 key={item}
                 delay={(item - 1) * 0.08}
-                className={`public-gallery-item relative overflow-hidden ${item === 1 ? "col-span-2 h-[174px] md:col-span-1 md:h-[224px]" : "h-[112px] md:h-[224px]"}`}
+                className={`public-gallery-item relative overflow-hidden ${item === 1 ? "col-span-2 h-[174px] md:h-[220px] lg:col-span-1 lg:h-[224px]" : "h-[112px] md:h-[180px] lg:h-[224px]"}`}
               >
-                <Image src={item === 1 ? "/images/hero.png" : "/images/home-about.png"} alt={copy.gallery.imageAlt.replace("{number}", String(item))} fill sizes="(max-width: 768px) 342px, 389px" className="object-cover" />
+                <Image
+                  src={item === 1 ? "/images/hero.png" : "/images/home-about.png"}
+                  alt={copy.gallery.imageAlt.replace("{number}", String(item))}
+                  fill
+                  sizes={item === 1
+                    ? "(max-width: 1023px) calc(100vw - 3rem), (max-width: 1279px) calc((100vw - 6rem) / 3), 389px"
+                    : "(max-width: 767px) calc((100vw - 4.5rem) / 2), (max-width: 1023px) calc((100vw - 4.5rem) / 2), (max-width: 1279px) calc((100vw - 6rem) / 3), 389px"}
+                  className="object-cover"
+                />
               </PublicReveal>
             ))}
           </div>
-          <Link className="outline-button mt-6 w-full md:hidden" href="/gallery">{copy.gallery.viewAll} <span aria-hidden="true">→</span></Link>
+          <Link className="outline-button inline-flex mt-6 w-full md:hidden" href="/gallery">{copy.gallery.viewAll} <span aria-hidden="true">→</span></Link>
         </div>
       </section>
 
       <section className="bg-[var(--nmec-paper)]">
-        <PublicReveal className="mx-auto px-6 py-10 md:max-w-[1216px] md:px-0 md:py-[72px]">
+        <PublicReveal className="mx-auto px-6 py-10 md:max-w-[1216px] md:py-[72px] xl:px-0">
           <div className="public-contact-panel mx-auto flex min-h-[216px] max-w-[1216px] flex-col items-center justify-center px-6 text-center md:h-[271px]">
             <p className="section-index">{copy.contact.index}</p>
             <h2 className="mt-3 text-[34px] font-bold leading-tight md:text-[44px]">{copy.contact.title}</h2>

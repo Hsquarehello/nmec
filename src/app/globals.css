@@ -23,6 +23,23 @@ body {
   line-height: 1.8;
 }
 
+@media (max-width: 359px) {
+  .public-header-inner {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .public-brand-name {
+    max-width: 128px;
+    font-size: 14px;
+    line-height: 1.2;
+  }
+
+  .mobile-nav-link {
+    font-size: 11px;
+  }
+}
+
 a,
 button {
   -webkit-tap-highlight-color: transparent;
@@ -116,7 +133,6 @@ button {
 }
 
 .hero-button,
-.outline-button,
 .dark-button {
   display: inline-flex;
   min-height: 46px;
@@ -155,7 +171,6 @@ button {
 }
 
 .outline-button {
-  width: fit-content;
   border: 1px solid var(--nmec-border);
   border-radius: 2px;
   color: var(--nmec-charcoal);

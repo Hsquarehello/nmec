@@ -52,7 +52,7 @@ export function PublicHero({ copy }: { copy: PublicHeroCopy }) {
         transition={{ duration: 0.8, ease: "easeOut" }}
       />
 
-      <div className="relative mx-auto h-full max-w-[1216px] px-6 md:px-0">
+      <div className="relative mx-auto h-full max-w-[1216px] px-6 xl:px-0">
         <div className="max-w-[735px] pt-[38px] text-white md:pt-[117px]">
           <motion.p
             {...entrance}
