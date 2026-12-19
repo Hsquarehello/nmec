@@ -50,6 +50,7 @@ async function seedInitialAdmin() {
     }
 
     await seedDemoActivities(prisma);
+    await seedDemoGallery(prisma);
   } finally {
     await prisma.$disconnect();
   }
@@ -194,6 +195,150 @@ async function seedDemoActivities(
   }, { timeout: 30_000 });
 
   console.info("Demo activities are ready.");
+}
+
+async function seedDemoGallery(prisma: ReturnType<typeof createPrismaClient>) {
+  const adminEmail = process.env.INITIAL_ADMIN_EMAIL?.trim().toLowerCase();
+  if (!adminEmail) {
+    throw new Error("INITIAL_ADMIN_EMAIL is required to seed demo gallery albums.");
+  }
+
+  const admin = await prisma.adminUser.findUnique({
+    where: { email: adminEmail },
+    select: { id: true },
+  });
+  if (!admin) {
+    throw new Error("The initial administrator must exist before seeding demo gallery albums.");
+  }
+
+  const category = await prisma.activityCategory.findUnique({
+    where: { slug: "school-activities" },
+    select: { id: true },
+  });
+  if (!category) {
+    throw new Error("The demo activity category must exist before seeding demo gallery albums.");
+  }
+
+  const albums = [
+    {
+      slug: "demo-community-moments",
+      titleMy: "အသိုင်းအဝိုင်း၏ အမှတ်တရများ (နမူနာ)",
+      titleEn: "Community Moments (Demo)",
+      descriptionMy: "ဤအယ်လ်ဘမ်သည် စာမျက်နှာဒီဇိုင်းကို ကြည့်ရှုရန်အတွက် နမူနာအဖြစ် ထည့်သွင်းထားပါသည်။ ထုတ်ဝေမည့်အခါ အတည်ပြုထားသော ကျောင်းဓာတ်ပုံများနှင့် အစားထိုးပါ။",
+      descriptionEn: "This sample album is for previewing the gallery layout. Replace it with approved school photos before publishing the site.",
+      publishedAt: new Date("2026-12-10T00:00:00.000Z"),
+      images: [
+        {
+          publicId: "demo-gallery-community-hero",
+          secureUrl: "/images/hero.png",
+          altTextMy: "ကျောင်းနှင့် ကျောင်းအသိုင်းအဝိုင်း",
+          altTextEn: "School and community",
+          captionMy: "ကျောင်းနှင့် ကျောင်းအသိုင်းအဝိုင်း အမှတ်တရနမူနာ",
+          captionEn: "Sample memory of the school and its community",
+        },
+        {
+          publicId: "demo-gallery-community-campus",
+          secureUrl: "/images/home-about.png",
+          altTextMy: "ကျောင်းအဆောက်အအုံ",
+          altTextEn: "School building",
+          captionMy: "ကျောင်းအဆောက်အအုံ ဓာတ်ပုံနမူနာ",
+          captionEn: "Sample photo of a school building",
+        },
+      ],
+    },
+    {
+      slug: "demo-school-spaces",
+      titleMy: "ကျောင်းပတ်ဝန်းကျင် (နမူနာ)",
+      titleEn: "School Spaces (Demo)",
+      descriptionMy: "ဤအယ်လ်ဘမ်သည် ဓာတ်ပုံပြခန်း စာမျက်နှာအတွက် နမူနာအကြောင်းအရာဖြစ်ပါသည်။ အတည်ပြုပြီးသော ကျောင်းအချက်အလက်များ ရရှိပါက အစားထိုးပါ။",
+      descriptionEn: "This is sample content for the gallery page. Replace it with confirmed school information and approved photos.",
+      publishedAt: new Date("2026-12-05T00:00:00.000Z"),
+      images: [
+        {
+          publicId: "demo-gallery-spaces-campus",
+          secureUrl: "/images/home-about.png",
+          altTextMy: "ကျောင်းဝင်းနှင့် အဆောက်အအုံ",
+          altTextEn: "School grounds and building",
+          captionMy: "ကျောင်းဝင်းဓာတ်ပုံနမူနာ",
+          captionEn: "Sample view of school grounds",
+        },
+        {
+          publicId: "demo-gallery-spaces-community",
+          secureUrl: "/images/hero.png",
+          altTextMy: "ကျောင်းနှင့် ကျောင်းအသိုင်းအဝိုင်း",
+          altTextEn: "School and community",
+          captionMy: "ကျောင်းအသိုင်းအဝိုင်းဓာတ်ပုံနမူနာ",
+          captionEn: "Sample photo of the school community",
+        },
+      ],
+    },
+  ];
+
+  await prisma.$transaction(async (tx) => {
+    for (const albumData of albums) {
+      const { images, ...albumFields } = albumData;
+      const album = await tx.galleryAlbum.upsert({
+        where: { slug: albumFields.slug },
+        update: {
+          ...albumFields,
+          status: "PUBLISHED",
+          categoryId: category.id,
+          createdById: admin.id,
+        },
+        create: {
+          ...albumFields,
+          status: "PUBLISHED",
+          categoryId: category.id,
+          createdById: admin.id,
+        },
+      });
+
+      let coverImageId: string | undefined;
+      for (const [index, image] of images.entries()) {
+        const savedImage = await tx.galleryImage.upsert({
+          where: { publicId: image.publicId },
+          update: {
+            albumId: album.id,
+            secureUrl: image.secureUrl,
+            altTextMy: image.altTextMy,
+            altTextEn: image.altTextEn,
+            captionMy: image.captionMy,
+            captionEn: image.captionEn,
+            width: 1200,
+            height: 800,
+            format: "png",
+            sortOrder: index,
+          },
+          create: {
+            albumId: album.id,
+            publicId: image.publicId,
+            secureUrl: image.secureUrl,
+            altTextMy: image.altTextMy,
+            altTextEn: image.altTextEn,
+            captionMy: image.captionMy,
+            captionEn: image.captionEn,
+            width: 1200,
+            height: 800,
+            format: "png",
+            sortOrder: index,
+          },
+        });
+
+        if (index === 0) coverImageId = savedImage.id;
+      }
+
+      if (!coverImageId) {
+        throw new Error(`Demo gallery album ${albumFields.slug} needs a cover image.`);
+      }
+
+      await tx.galleryAlbum.update({
+        where: { id: album.id },
+        data: { coverImageId },
+      });
+    }
+  }, { timeout: 30_000 });
+
+  console.info("Demo gallery albums are ready.");
 }
 
 seedInitialAdmin().catch((error: unknown) => {

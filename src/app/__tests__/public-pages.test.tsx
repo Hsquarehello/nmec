@@ -2,6 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import HomePage from "@/app/[locale]/(public)/page";
 import AboutPage from "@/app/[locale]/(public)/about/page";
+import PublicNotFound from "@/app/[locale]/(public)/not-found";
 import PublicLayout from "@/app/[locale]/(public)/layout";
 import en from "@/../messages/en.json";
 import my from "@/../messages/my.json";
@@ -238,6 +239,48 @@ describe("public About page", () => {
         name: my.Public.aboutPage.approach.imageAlt,
       }),
     ).toBeInTheDocument();
+  });
+});
+
+describe("public not-found page", () => {
+  beforeEach(() => {
+    testContext.locale = "en";
+  });
+
+  it("shows English recovery links within the public site layout", async () => {
+    await renderPublicPage(PublicNotFound);
+
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: en.Public.notFound.title,
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(en.Public.notFound.description)).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: en.Public.notFound.home }),
+    ).toHaveAttribute("href", "/en");
+    expect(
+      screen.getByRole("link", { name: en.Public.notFound.activities }),
+    ).toHaveAttribute("href", "/en/activities");
+  });
+
+  it("shows Myanmar recovery links within the public site layout", async () => {
+    testContext.locale = "my";
+    await renderPublicPage(PublicNotFound);
+
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: my.Public.notFound.title,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: my.Public.notFound.home }),
+    ).toHaveAttribute("href", "/my");
+    expect(
+      screen.getByRole("link", { name: my.Public.notFound.activities }),
+    ).toHaveAttribute("href", "/my/activities");
   });
 });
 

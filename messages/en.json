@@ -5,6 +5,14 @@
   "Public": {
     "brand": "Nickel Monastic Education Centre",
     "navigation": "Public navigation",
+    "notFound": {
+      "eyebrow": "404 / PAGE NOT FOUND",
+      "title": "We couldn't find that page",
+      "description": "The page may have moved, or the address may be incorrect. Try one of these pages instead.",
+      "redirecting": "You’ll be redirected to the home page in 3 seconds.",
+      "home": "Return to Home",
+      "activities": "Browse Activities"
+    },
     "nav": {
       "home": "Home",
       "about": "About",
@@ -94,6 +102,29 @@
         "photos": "Activity Photos",
         "related": "Related Activities"
       }
+    },
+    "galleryPage": {
+      "hero": {
+        "eyebrow": "SCHOOL MOMENTS",
+        "title": "Our Gallery",
+        "description": "Browse moments and memories from the Nickel Monastic Education Centre community."
+      },
+      "albumCount": "{count} albums",
+      "imageCount": "{count} photos",
+      "empty": "No gallery albums have been published yet.",
+      "back": "Back to Gallery",
+      "openPhoto": "Open photo",
+      "previousPage": "Previous",
+      "nextPage": "Next",
+      "page": "Page {page} of {pages}",
+      "loading": "Loading gallery...",
+      "errorTitle": "Unable to load the gallery",
+      "errorDescription": "Please try again.",
+      "tryAgain": "Try Again",
+      "notFoundTitle": "Gallery album not found",
+      "notFoundDescription": "This album may have been removed or is not published.",
+      "notFoundBack": "Browse Gallery",
+      "albumImages": "Album photos"
     },
     "about": {
       "index": "03 / ABOUT THE SCHOOL",
