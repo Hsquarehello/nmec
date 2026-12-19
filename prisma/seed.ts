@@ -45,17 +45,160 @@ async function seedInitialAdmin() {
 
     if (result.count === 0) {
       console.info("Initial administrator already exists; no changes made.");
-      return;
+    } else {
+      console.info("Initial administrator created.");
     }
 
-    console.info("Initial administrator created.");
+    await seedDemoActivities(prisma);
   } finally {
     await prisma.$disconnect();
   }
 }
 
+async function seedDemoActivities(
+  prisma: ReturnType<typeof createPrismaClient>,
+) {
+  const adminEmail = process.env.INITIAL_ADMIN_EMAIL?.trim().toLowerCase();
+  if (!adminEmail) {
+    throw new Error("INITIAL_ADMIN_EMAIL is required to seed demo activities.");
+  }
+
+  const admin = await prisma.adminUser.findUnique({
+    where: { email: adminEmail },
+  });
+  if (!admin) {
+    throw new Error("The initial administrator must exist before seeding demo activities.");
+  }
+
+  const category = await prisma.activityCategory.upsert({
+    where: { slug: "school-activities" },
+    update: {
+      nameMy: "ကျောင်းလှုပ်ရှားမှုများ",
+      nameEn: "School Activities",
+      isActive: true,
+    },
+    create: {
+      nameMy: "ကျောင်းလှုပ်ရှားမှုများ",
+      nameEn: "School Activities",
+      slug: "school-activities",
+      isActive: true,
+    },
+  });
+
+  const activities = [
+    {
+      slug: "community-service-day",
+      titleMy: "လူမှုဝန်ထမ်းနေ့",
+      titleEn: "Community Service Day",
+      descriptionMy: "ကျောင်းသား၊ ဆရာနှင့် ကျောင်းအသိုင်းအဝိုင်းက အဖွဲ့လိုက် ပူးပေါင်းလုပ်ဆောင်သော အဓိပ္ပါယ်ရှိသည့် လူမှုဝန်ထမ်းလှုပ်ရှားမှု။",
+      descriptionEn: "Students, teachers and the school community work together in a meaningful community service activity.",
+      summaryMy: "ကျောင်းအသိုင်းအဝိုင်းနှင့် ပူးပေါင်းပါဝင်သည့် ဝန်ထမ်းလှုပ်ရှားမှု",
+      summaryEn: "A community activity for students and teachers",
+      participants: "Students and teachers",
+      eventDate: new Date("2026-12-12T00:00:00.000Z"),
+      publicId: "demo-community-service-day",
+      imageUrl: "/images/hero.png",
+    },
+    {
+      slug: "monastic-youth-gathering",
+      titleMy: "ဗုဒ္ဒဘာသာလူငယ်များ အစည်းအဝေး",
+      titleEn: "Monastic Youth Gathering",
+      descriptionMy: "သင်ယူမှု၊ သတိပြုမှုနှင့် ခင်မင်ရင်းနှီးမှုအပေါင်းအခြေခံသည့် ကျောင်းသားများအတွက် အစုလိုက်အစည်းအဝေးလှုပ်ရှားမှု။",
+      descriptionEn: "A school gathering focused on learning, mindfulness, friendship and shared values.",
+      summaryMy: "သင်ယူမှုနှင့် ခင်မင်ရင်းနှီးမှုအလေးထားသည့် အစည်းအဝေး",
+      summaryEn: "A gathering focused on learning and friendship",
+      participants: "Students and youth community",
+      eventDate: new Date("2026-12-08T00:00:00.000Z"),
+      publicId: "demo-monastic-youth-gathering",
+      imageUrl: "/images/home-about.png",
+    },
+    {
+      slug: "buddhist-cultural-day",
+      titleMy: "ဗုဒ္ဓဘာသာယဉ်ကျေးမှုနေ့",
+      titleEn: "Buddhist Cultural Day",
+      descriptionMy: "ရိုးရာဓလေ့၊ ဂီတ၊ အနုပညာနှင့် ကျောင်း၏မျှဝေထားသော တန်ဖိုးများကို ချီးမြှောက်သည့် ယဉ်ကျေးမှုလှုပ်ရှားမှု။",
+      descriptionEn: "Celebrating traditions, music, art and the shared values that shape school life.",
+      summaryMy: "ရိုးရာနှင့် အနုပညာများကို ကျင်းပသည့် လှုပ်ရှားမှု",
+      summaryEn: "A celebration of tradition, music and art",
+      participants: "Whole school community",
+      eventDate: new Date("2026-12-02T00:00:00.000Z"),
+      publicId: "demo-buddhist-cultural-day",
+      imageUrl: "/images/hero.png",
+    },
+  ];
+
+  await prisma.$transaction(async (tx) => {
+    for (const activity of activities) {
+      const savedActivity = await tx.activity.upsert({
+        where: { slug: activity.slug },
+        update: {
+          titleMy: activity.titleMy,
+          titleEn: activity.titleEn,
+          descriptionMy: activity.descriptionMy,
+          descriptionEn: activity.descriptionEn,
+          summaryMy: activity.summaryMy,
+          summaryEn: activity.summaryEn,
+          participants: activity.participants,
+          eventDate: activity.eventDate,
+          status: "PUBLISHED",
+          isFeatured: true,
+          categoryId: category.id,
+          createdById: admin.id,
+          publishedAt: activity.eventDate,
+        },
+        create: {
+          titleMy: activity.titleMy,
+          titleEn: activity.titleEn,
+          slug: activity.slug,
+          descriptionMy: activity.descriptionMy,
+          descriptionEn: activity.descriptionEn,
+          summaryMy: activity.summaryMy,
+          summaryEn: activity.summaryEn,
+          participants: activity.participants,
+          eventDate: activity.eventDate,
+          status: "PUBLISHED",
+          isFeatured: true,
+          categoryId: category.id,
+          createdById: admin.id,
+          publishedAt: activity.eventDate,
+        },
+      });
+
+      const coverImage = await tx.activityImage.upsert({
+        where: { publicId: activity.publicId },
+        update: {
+          secureUrl: activity.imageUrl,
+          altTextMy: activity.titleMy,
+          altTextEn: activity.titleEn,
+          width: 1200,
+          height: 800,
+          sortOrder: 0,
+        },
+        create: {
+          activityId: savedActivity.id,
+          publicId: activity.publicId,
+          secureUrl: activity.imageUrl,
+          altTextMy: activity.titleMy,
+          altTextEn: activity.titleEn,
+          width: 1200,
+          height: 800,
+          sortOrder: 0,
+        },
+      });
+
+      await tx.activity.update({
+        where: { id: savedActivity.id },
+        data: { coverImageId: coverImage.id },
+      });
+    }
+  }, { timeout: 30_000 });
+
+  console.info("Demo activities are ready.");
+}
+
 seedInitialAdmin().catch((error: unknown) => {
   const errorType = error instanceof Error ? error.name : "Unknown error";
-  console.error("Initial administrator seeding failed.", errorType);
+  const errorMessage = error instanceof Error ? error.message : "";
+  console.error("Initial administrator seeding failed.", errorType, errorMessage);
   process.exitCode = 1;
 });

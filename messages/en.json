@@ -67,6 +67,34 @@
         "button": "Contact Us"
       }
     },
+    "activitiesPage": {
+      "hero": {
+        "eyebrow": "SCHOOL LIFE",
+        "title": "School Activities",
+        "description": "Explore events, learning experiences and community activities at Nickel Monastic Education Centre."
+      },
+      "filters": {
+        "all": "All Activities",
+        "searchLabel": "Search activities",
+        "searchPlaceholder": "Search by title",
+        "search": "Search",
+        "clear": "Clear filters"
+      },
+      "count": "{count} activities",
+      "empty": "No activities have been published yet.",
+      "viewDetails": "View Activity",
+      "category": "Category",
+      "date": "Event date",
+      "participants": "Participants",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {pages}",
+      "detail": {
+        "back": "Back to Activities",
+        "photos": "Activity Photos",
+        "related": "Related Activities"
+      }
+    },
     "about": {
       "index": "03 / ABOUT THE SCHOOL",
       "title": "About Our School",
