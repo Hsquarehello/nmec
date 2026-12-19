@@ -29,7 +29,7 @@ export default async function HomePage() {
             <p className="section-index">{copy.about.index}</p>
             <h2 className="mt-2 text-[34px] font-bold leading-tight md:mt-4 md:text-[44px]">{copy.about.title}</h2>
             <p className="mt-4 max-w-[450px] text-sm leading-6 text-[var(--nmec-muted)] md:text-base">{copy.about.description}</p>
-            <Link className="outline-button inline-flex w-fit mt-6 md:mt-8" href="/about">{copy.about.readMore} <span aria-hidden="true">→</span></Link>
+            <Link className="dark-button mt-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--nmec-forest)] md:mt-8" href="/about">{copy.about.readMore} <span aria-hidden="true">→</span></Link>
           </PublicReveal>
         </div>
       </section>
@@ -81,7 +81,7 @@ export default async function HomePage() {
               </Link>
             ))}
           </div>
-          <Link className="outline-button inline-flex w-fit mt-6" href="/activities">{copy.latest.viewAll} <span aria-hidden="true">→</span></Link>
+          <Link className="dark-button mt-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--nmec-forest)]" href="/activities">{copy.latest.viewAll} <span aria-hidden="true">→</span></Link>
         </PublicReveal>
       </section>
 
@@ -92,7 +92,7 @@ export default async function HomePage() {
               <p className="section-index">{copy.gallery.index}</p>
               <h2 className="mt-2 text-[34px] font-bold leading-tight md:mt-4 md:text-[44px]">{copy.gallery.title}</h2>
             </div>
-            <Link className="outline-button hidden md:flex" href="/gallery">{copy.gallery.viewAll} <span aria-hidden="true">→</span></Link>
+            <Link className="dark-button gallery-view-all-desktop focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--nmec-forest)]" href="/gallery">{copy.gallery.viewAll} <span aria-hidden="true">→</span></Link>
           </PublicReveal>
           <div className="mt-8 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-3 lg:gap-6">
             {[1, 2, 3].map((item) => (
@@ -113,7 +113,7 @@ export default async function HomePage() {
               </PublicReveal>
             ))}
           </div>
-          <Link className="outline-button inline-flex mt-6 w-full md:hidden" href="/gallery">{copy.gallery.viewAll} <span aria-hidden="true">→</span></Link>
+          <Link className="dark-button gallery-view-all-mobile focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--nmec-forest)]" href="/gallery">{copy.gallery.viewAll} <span aria-hidden="true">→</span></Link>
         </div>
       </section>
 
