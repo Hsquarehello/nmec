@@ -126,6 +126,17 @@
       "notFoundBack": "Browse Gallery",
       "albumImages": "Album photos"
     },
+    "contactPage": {
+      "hero": {
+        "eyebrow": "CONTACT",
+        "title": "Contact Us",
+        "description": "Find the school location and contact information below."
+      },
+      "detailsTitle": "Contact Information",
+      "locationTitle": "Find Us",
+      "mapTitle": "Map showing the school location",
+      "openMap": "Open in Google Maps"
+    },
     "about": {
       "index": "03 / ABOUT THE SCHOOL",
       "title": "About Our School",

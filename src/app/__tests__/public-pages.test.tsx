@@ -2,6 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import HomePage from "@/app/[locale]/(public)/page";
 import AboutPage from "@/app/[locale]/(public)/about/page";
+import ContactPage from "@/app/[locale]/(public)/contact/page";
 import PublicNotFound from "@/app/[locale]/(public)/not-found";
 import PublicLayout from "@/app/[locale]/(public)/layout";
 import en from "@/../messages/en.json";
@@ -239,6 +240,86 @@ describe("public About page", () => {
         name: my.Public.aboutPage.approach.imageAlt,
       }),
     ).toBeInTheDocument();
+  });
+});
+
+describe("public Contact page", () => {
+  beforeEach(() => {
+    testContext.locale = "en";
+  });
+
+  it("renders contact details, the supplied map, and an external directions link", async () => {
+    await renderPublicPage(ContactPage);
+
+    const main = within(screen.getByRole("main"));
+    expect(
+      main.getByRole("heading", {
+        level: 1,
+        name: en.Public.contactPage.hero.title,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      main.getByText(en.Public.contactPage.hero.description),
+    ).toBeInTheDocument();
+    const contactDetails = within(main.getByRole("group"));
+    for (const label of [
+      en.Public.footer.address,
+      en.Public.footer.phone,
+      en.Public.footer.email,
+    ]) {
+      expect(contactDetails.getByText(label)).toBeInTheDocument();
+    }
+
+    const map = main.getByTitle(en.Public.contactPage.mapTitle);
+    expect(map).toHaveAttribute("loading", "lazy");
+    expect(map).toHaveAttribute(
+      "src",
+      expect.stringContaining("www.google.com/maps/embed"),
+    );
+    expect(map).toHaveAttribute(
+      "referrerpolicy",
+      "strict-origin-when-cross-origin",
+    );
+
+    const directionsLink = main.getByRole("link", {
+      name: en.Public.contactPage.openMap,
+    });
+    expect(directionsLink).toHaveAttribute(
+      "href",
+      "https://www.google.com/maps?q=23.632266535967354,96.14293778841171",
+    );
+    expect(directionsLink).toHaveAttribute("target", "_blank");
+    expect(directionsLink).toHaveAttribute("rel", "noreferrer");
+    expect(contactDetails.getAllByText(en.Public.footer.pending)).toHaveLength(3);
+  });
+
+  it("renders Myanmar labels and map title", async () => {
+    testContext.locale = "my";
+    await renderPublicPage(ContactPage);
+
+    const main = within(screen.getByRole("main"));
+    expect(
+      main.getByRole("heading", {
+        level: 1,
+        name: my.Public.contactPage.hero.title,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      main.getByRole("heading", {
+        level: 2,
+        name: my.Public.footer.contact,
+      }),
+    ).toBeInTheDocument();
+    expect(main.getByTitle(my.Public.contactPage.mapTitle)).toBeInTheDocument();
+    expect(
+      main.getByRole("link", { name: my.Public.contactPage.openMap }),
+    ).toHaveAttribute(
+      "href",
+      "https://www.google.com/maps?q=23.632266535967354,96.14293778841171",
+    );
+    expect(
+      within(main.getByRole("group")).getAllByText(my.Public.footer.pending),
+    ).toHaveLength(3);
   });
 });
 
