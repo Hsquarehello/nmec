@@ -7,6 +7,7 @@ import {
   PublicMobileNavigation,
   PublicNavigation,
 } from "@/components/layout/public-navigation";
+import { useRouter } from "@/i18n/navigation";
 import { testContext } from "@/test/test-context";
 
 describe("public navigation", () => {
@@ -38,10 +39,20 @@ describe("public navigation", () => {
   it("preserves the current nested path when switching locales", () => {
     render(<PublicNavigation locale="en" copy={en.Public} />);
 
-    expect(screen.getAllByRole("link", { name: "မြန်မာ" })).toHaveLength(2);
-    for (const link of screen.getAllByRole("link", { name: "မြန်မာ" })) {
-      expect(link).toHaveAttribute("href", "/my/about");
+    expect(screen.getAllByRole("button", { name: "မြန်မာ" })).toHaveLength(2);
+    for (const button of screen.getAllByRole("button", { name: "မြန်မာ" })) {
+      expect(button).not.toBeDisabled();
     }
+  });
+
+  it("starts a localized locale transition when the switcher is clicked", async () => {
+    const user = userEvent.setup();
+    const router = useRouter();
+    render(<PublicNavigation locale="en" copy={en.Public} />);
+
+    await user.click(screen.getAllByRole("button", { name: "မြန်မာ" })[0]);
+
+    expect(router.push).toHaveBeenCalledWith("/about", { locale: "my" });
   });
 
   it("renders Myanmar labels and switches back to English on the same path", () => {
@@ -60,8 +71,8 @@ describe("public navigation", () => {
         current: "page",
       }),
     ).toHaveLength(2);
-    for (const link of screen.getAllByRole("link", { name: "English" })) {
-      expect(link).toHaveAttribute("href", "/en/about");
+    for (const button of screen.getAllByRole("button", { name: "English" })) {
+      expect(button).not.toBeDisabled();
     }
   });
 

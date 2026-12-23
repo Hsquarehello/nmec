@@ -131,6 +131,19 @@ button {
     box-shadow 180ms ease;
 }
 
+.language-switcher:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+
+.language-switcher-spinner {
+  display: inline-block;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 9999px;
+  animation: language-switcher-spin 700ms linear infinite;
+}
+
 .language-switcher svg {
   stroke: currentColor;
   stroke-linecap: round;
@@ -147,6 +160,29 @@ button {
 .language-switcher:focus-visible {
   outline: 2px solid var(--nmec-forest);
   outline-offset: 3px;
+}
+
+@keyframes language-switcher-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.route-progress-bar {
+  width: 40%;
+  animation: route-progress 1.2s ease-in-out infinite;
+}
+
+@keyframes route-progress {
+  0% {
+    transform: translateX(-110%);
+  }
+  50% {
+    transform: translateX(180%);
+  }
+  100% {
+    transform: translateX(310%);
+  }
 }
 
 .section-index {

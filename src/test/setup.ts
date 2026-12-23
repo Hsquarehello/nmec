@@ -27,6 +27,13 @@ vi.mock("next/image", async () => {
 
 vi.mock("@/i18n/navigation", async () => {
   const { createElement } = await import("react");
+  const router = {
+    push: vi.fn(),
+    replace: vi.fn(),
+    back: vi.fn(),
+    forward: vi.fn(),
+    refresh: vi.fn(),
+  };
 
   return {
     Link: ({
@@ -47,6 +54,7 @@ vi.mock("@/i18n/navigation", async () => {
       }, children);
     },
     usePathname: () => globalThis.__publicPageTestContext.pathname,
+    useRouter: () => router,
   };
 });
 

@@ -1,6 +1,7 @@
 "use client";
 
-import { Link, usePathname } from "@/i18n/navigation";
+import { useTransition } from "react";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 
 type Locale = "en" | "my";
 
@@ -31,24 +32,46 @@ function LanguageSwitcher({
   pathname: string;
 }) {
   const alternateLocale = locale === "my" ? "en" : "my";
+  const router = useRouter();
+  const [isPending, startTransition] = useTransition();
+
+  function switchLocale() {
+    if (isPending) return;
+
+    const search = typeof window === "undefined" ? "" : window.location.search;
+    const hash = typeof window === "undefined" ? "" : window.location.hash;
+
+    startTransition(() => {
+      router.push(`${pathname}${search}${hash}`, { locale: alternateLocale });
+    });
+  }
 
   return (
-    <Link
-      href={pathname}
-      locale={alternateLocale}
+    <button
+      type="button"
       className="language-switcher"
+      disabled={isPending}
+      aria-busy={isPending}
+      onClick={switchLocale}
     >
-      <svg
-        aria-hidden="true"
-        className="h-[18px] w-[18px] shrink-0"
-        fill="none"
-        viewBox="0 0 20 20"
-      >
-        <circle cx="10" cy="10" r="7.5" />
-        <path d="M2.8 10h14.4M10 2.5c2 2 3 4.5 3 7.5s-1 5.5-3 7.5c-2-2-3-4.5-3-7.5s1-5.5 3-7.5Z" />
-      </svg>
+      {isPending ? (
+        <span
+          aria-hidden="true"
+          className="language-switcher-spinner h-[18px] w-[18px] shrink-0"
+        />
+      ) : (
+        <svg
+          aria-hidden="true"
+          className="h-[18px] w-[18px] shrink-0"
+          fill="none"
+          viewBox="0 0 20 20"
+        >
+          <circle cx="10" cy="10" r="7.5" />
+          <path d="M2.8 10h14.4M10 2.5c2 2 3 4.5 3 7.5s-1 5.5-3 7.5c-2-2-3-4.5-3-7.5s1-5.5 3-7.5Z" />
+        </svg>
+      )}
       <span>{locale === "my" ? "English" : "မြန်မာ"}</span>
-    </Link>
+    </button>
   );
 }
 

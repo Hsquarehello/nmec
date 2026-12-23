@@ -189,8 +189,19 @@ Requirements:
 
 - School history and background
 - Mission and vision
+- Founder and Principal/Head-of-School section immediately after the mission and vision section
+- Founder and Principal/Head-of-School profiles with localized names, role titles, and biographies
+- Optional profile image for the founder and principal/head of school
 - Educational approach
 - School strengths and facilities
+
+Acceptance criteria:
+
+- The founder and Principal/Head-of-School section appears directly after mission and vision.
+- Myanmar profile names, role titles, and biographies are supported.
+- English profile names, role titles, and biographies are optional and fall back to Myanmar content.
+- Missing founder or principal/head-of-school facts remain `TBD` and are not invented.
+- Profile images, when provided, include dimensions and meaningful localized alternative text.
 
 Unknown facts must be marked `TBD` in the content backlog and must not be invented.
 
@@ -1018,6 +1029,16 @@ prisma.config.ts
 - Gallery preview
 - Contact call-to-action
 - Footer
+
+**About**
+
+- Breadcrumb or page heading
+- School history and background
+- Mission and vision
+- Founder and Principal/Head-of-School profiles
+- Educational approach
+- School strengths and facilities
+- Contact call-to-action
 
 **Activities**
 
