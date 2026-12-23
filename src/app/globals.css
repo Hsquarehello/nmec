@@ -110,6 +110,45 @@ button {
   transform: scaleX(1);
 }
 
+.language-switcher {
+  display: inline-flex;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--nmec-border);
+  border-radius: 9999px;
+  background: var(--nmec-paper);
+  padding: 0 13px;
+  color: var(--nmec-forest);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.language-switcher svg {
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.language-switcher:hover {
+  border-color: var(--nmec-forest);
+  background: var(--nmec-forest);
+  color: #ffffff;
+}
+
+.language-switcher:focus-visible {
+  outline: 2px solid var(--nmec-forest);
+  outline-offset: 3px;
+}
+
 .section-index {
   color: var(--nmec-forest);
   font-size: 11px;

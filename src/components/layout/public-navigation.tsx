@@ -23,6 +23,35 @@ const navigationItems = [
   { label: "contact", href: "/contact" },
 ] as const;
 
+function LanguageSwitcher({
+  locale,
+  pathname,
+}: {
+  locale: Locale;
+  pathname: string;
+}) {
+  const alternateLocale = locale === "my" ? "en" : "my";
+
+  return (
+    <Link
+      href={pathname}
+      locale={alternateLocale}
+      className="language-switcher"
+    >
+      <svg
+        aria-hidden="true"
+        className="h-[18px] w-[18px] shrink-0"
+        fill="none"
+        viewBox="0 0 20 20"
+      >
+        <circle cx="10" cy="10" r="7.5" />
+        <path d="M2.8 10h14.4M10 2.5c2 2 3 4.5 3 7.5s-1 5.5-3 7.5c-2-2-3-4.5-3-7.5s1-5.5 3-7.5Z" />
+      </svg>
+      <span>{locale === "my" ? "English" : "မြန်မာ"}</span>
+    </Link>
+  );
+}
+
 export function PublicNavigation({
   locale,
   copy,
@@ -31,7 +60,6 @@ export function PublicNavigation({
   copy: NavigationCopy;
 }) {
   const pathname = usePathname();
-  const alternateLocale = locale === "my" ? "en" : "my";
 
   return (
     <>
@@ -53,23 +81,11 @@ export function PublicNavigation({
             </Link>
           );
         })}
-        <Link
-          href={pathname}
-          locale={alternateLocale}
-          className="flex h-10 w-[71px] items-center justify-center border border-[var(--nmec-border)] text-sm font-semibold"
-        >
-          {locale === "my" ? "English" : "မြန်မာ"}
-        </Link>
+        <LanguageSwitcher locale={locale} pathname={pathname} />
       </nav>
 
       <nav className="md:hidden" aria-label={copy.navigation}>
-        <Link
-          href={pathname}
-          locale={alternateLocale}
-          className="flex h-10 w-[71px] items-center justify-center border border-[var(--nmec-border)] text-sm font-semibold"
-        >
-          {locale === "my" ? "English" : "မြန်မာ"}
-        </Link>
+        <LanguageSwitcher locale={locale} pathname={pathname} />
       </nav>
     </>
   );
