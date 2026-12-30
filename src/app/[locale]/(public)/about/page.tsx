@@ -1,13 +1,38 @@
 import { locale as getRootLocale } from "next/root-params";
 import en from "@/../messages/en.json";
 import my from "@/../messages/my.json";
-import { AboutCardsSection, AboutImageSection } from "@/components/about/about-sections";
+import {
+  AboutCardsSection,
+  AboutImageSection,
+  AboutLeadershipSection,
+} from "@/components/about/about-sections";
 import { Link } from "@/i18n/navigation";
 import { PublicReveal } from "@/components/layout/public-reveal";
 
 export default async function AboutPage() {
   const locale = await getRootLocale();
   const copy = locale === "my" ? my.Public.aboutPage : en.Public.aboutPage;
+  const myCopy = my.Public.aboutPage;
+  const fallbackProfile = (englishProfile: {
+    name: string;
+    role: string;
+    biography: string;
+  }, myanmarProfile: {
+    name: string;
+    role: string;
+    biography: string;
+  }) => ({
+    name: englishProfile.name === "TBD" ? myanmarProfile.name : englishProfile.name,
+    role: englishProfile.role === "TBD" ? myanmarProfile.role : englishProfile.role,
+    biography:
+      englishProfile.biography === "TBD"
+        ? myanmarProfile.biography
+        : englishProfile.biography,
+  });
+  const leadershipProfile =
+    locale === "my"
+      ? myCopy.leadership.profile
+      : fallbackProfile(copy.leadership.profile, myCopy.leadership.profile);
 
   return (
     <>
@@ -37,6 +62,13 @@ export default async function AboutPage() {
         index={copy.purpose.index}
         title={copy.purpose.title}
         cards={[copy.purpose.mission, copy.purpose.vision]}
+      />
+
+      <AboutLeadershipSection
+        index={copy.leadership.index}
+        title={copy.leadership.title}
+        profile={leadershipProfile}
+        portraitLabel={copy.leadership.portraitLabel}
       />
 
       <AboutImageSection

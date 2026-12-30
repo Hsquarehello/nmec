@@ -141,6 +141,7 @@ describe("public About page", () => {
     for (const section of [
       en.Public.aboutPage.history,
       en.Public.aboutPage.purpose,
+      en.Public.aboutPage.leadership,
       en.Public.aboutPage.approach,
       en.Public.aboutPage.strengths,
     ]) {
@@ -161,6 +162,11 @@ describe("public About page", () => {
         name: en.Public.aboutPage.purpose.vision.title,
       }),
     ).toBeInTheDocument();
+    expect(
+      screen.getAllByRole("heading", { level: 3, name: "TBD" }),
+    ).toHaveLength(1);
+    expect(screen.getByText(en.Public.aboutPage.leadership.portraitLabel)).toBeInTheDocument();
+    expect(screen.getAllByText("TBD").length).toBeGreaterThanOrEqual(2);
     expect(
       screen.getByRole("heading", {
         level: 3,
@@ -185,7 +191,6 @@ describe("public About page", () => {
     ]) {
       expect(main.getByText(description)).toBeInTheDocument();
     }
-    expect(main.queryByText("TBD")).not.toBeInTheDocument();
     expect(
       screen.getByRole("img", {
         name: en.Public.aboutPage.history.imageAlt,
@@ -220,6 +225,16 @@ describe("public About page", () => {
         name: my.Public.aboutPage.history.title,
       }),
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        level: 2,
+        name: my.Public.aboutPage.leadership.title,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getAllByRole("heading", { level: 3, name: "TBD" }),
+    ).toHaveLength(1);
+    expect(screen.getByText(my.Public.aboutPage.leadership.portraitLabel)).toBeInTheDocument();
     for (const description of [
       my.Public.aboutPage.history.description,
       my.Public.aboutPage.purpose.mission.description,

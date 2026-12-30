@@ -23,6 +23,21 @@ type AboutCardsSectionProps = SectionHeading & {
   cards: AboutCard[];
 };
 
+type AboutProfile = {
+  name: string;
+  role: string;
+  biography: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+};
+
+type AboutLeadershipSectionProps = SectionHeading & {
+  profile: AboutProfile;
+  portraitLabel: string;
+};
+
 function SectionTitle({ index, title }: SectionHeading) {
   return (
     <>
@@ -94,6 +109,56 @@ export function AboutCardsSection({
               </article>
             </PublicReveal>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function AboutLeadershipSection({
+  index,
+  title,
+  profile,
+  portraitLabel,
+}: AboutLeadershipSectionProps) {
+  return (
+    <section className="bg-[var(--nmec-paper)]">
+      <div className="mx-auto max-w-[1216px] px-6 py-10 md:py-[72px] xl:px-0">
+        <PublicReveal>
+          <SectionTitle index={index} title={title} />
+        </PublicReveal>
+        <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(280px,0.75fr)_minmax(0,1.25fr)] lg:items-stretch">
+          <PublicReveal className="lg:order-2">
+            <article className="public-card h-full border bg-[var(--nmec-paper)] p-5 md:p-8">
+              <p className="text-xs font-bold tracking-[0.12em] text-[var(--nmec-forest)]">
+                {profile.role}
+              </p>
+              <h3 className="mt-2 text-2xl font-bold md:text-[28px]">
+                {profile.name}
+              </h3>
+              <p className="mt-4 max-w-[680px] text-sm leading-7 text-[var(--nmec-muted)] md:text-base">
+                {profile.biography}
+              </p>
+            </article>
+          </PublicReveal>
+          <PublicReveal className="lg:order-1" delay={0.08}>
+            {profile.imageSrc && profile.imageAlt ? (
+              <div className="public-image relative h-[260px] overflow-hidden md:h-[360px] lg:h-full lg:min-h-[360px]">
+                <Image
+                  src={profile.imageSrc}
+                  alt={profile.imageAlt}
+                  width={profile.imageWidth ?? 640}
+                  height={profile.imageHeight ?? 800}
+                  sizes="(max-width: 1023px) calc(100vw - 3rem), 40vw"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            ) : (
+              <div className="flex h-[260px] items-center justify-center border border-[var(--nmec-border)] bg-[var(--nmec-cream)] text-sm font-bold tracking-[0.08em] text-[var(--nmec-muted)] md:h-[360px] lg:h-full lg:min-h-[360px]">
+                {portraitLabel}
+              </div>
+            )}
+          </PublicReveal>
         </div>
       </div>
     </section>

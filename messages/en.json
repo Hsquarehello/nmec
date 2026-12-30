@@ -51,14 +51,24 @@
           "description": "A clear statement of the school's hopes for the future will appear here."
         }
       },
+      "leadership": {
+        "index": "05 / SCHOOL LEADERSHIP",
+        "title": "Founder and Principal",
+        "portraitLabel": "Photo TBD",
+        "profile": {
+          "name": "TBD",
+          "role": "Founder and Principal",
+          "biography": "TBD"
+        }
+      },
       "approach": {
-        "index": "05 / HOW WE TEACH",
+        "index": "06 / HOW WE TEACH",
         "title": "Educational Approach",
         "description": "This section will describe how teaching and learning are supported in the school's educational environment.",
         "imageAlt": "School community gathered outdoors"
       },
       "strengths": {
-        "index": "06 / OUR SCHOOL",
+        "index": "07 / OUR SCHOOL",
         "title": "Strengths and Facilities",
         "school": {
           "title": "School Strengths",
