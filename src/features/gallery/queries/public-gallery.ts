@@ -1,4 +1,5 @@
 import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
 import { prisma } from "@/lib/db/prisma";
 
 export async function getPublishedGalleryAlbums({
@@ -8,6 +9,10 @@ export async function getPublishedGalleryAlbums({
   page: number;
   pageSize?: number;
 }) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("public-gallery");
+
   const where = { status: "PUBLISHED" as const };
   const [albums, total] = await Promise.all([
     prisma.galleryAlbum.findMany({
@@ -46,6 +51,10 @@ export async function getPublishedGalleryAlbums({
 }
 
 export async function getPublishedGalleryAlbumBySlug(slug: string) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("public-gallery", `public-gallery:${slug}`);
+
   return prisma.galleryAlbum.findFirst({
     where: { slug, status: "PUBLISHED" },
     select: {
@@ -80,6 +89,44 @@ export async function getPublishedGalleryAlbumBySlug(slug: string) {
           captionEn: true,
           width: true,
           height: true,
+        },
+      },
+    },
+  });
+}
+
+export async function getPublishedGalleryPreview(limit = 3) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("public-gallery");
+
+  return prisma.galleryAlbum.findMany({
+    where: { status: "PUBLISHED" },
+    orderBy: [
+      { publishedAt: { sort: "desc", nulls: "last" } },
+      { createdAt: "desc" },
+    ],
+    take: limit,
+    select: {
+      id: true,
+      slug: true,
+      titleMy: true,
+      titleEn: true,
+      coverImage: {
+        select: {
+          secureUrl: true,
+          altTextMy: true,
+          altTextEn: true,
+        },
+      },
+      images: {
+        where: { secureUrl: { not: null } },
+        orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
+        take: 1,
+        select: {
+          secureUrl: true,
+          altTextMy: true,
+          altTextEn: true,
         },
       },
     },

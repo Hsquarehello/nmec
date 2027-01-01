@@ -1,4 +1,5 @@
 import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
 import { prisma } from "@/lib/db/prisma";
 
 export type PublicActivityCard = {
@@ -12,6 +13,10 @@ export type PublicActivityCard = {
 };
 
 export async function getPublicActivityCategories() {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("public-activities", "activity-categories");
+
   return prisma.activityCategory.findMany({
     where: { isActive: true, activities: { some: { status: "PUBLISHED" } } },
     orderBy: { nameMy: "asc" },
@@ -32,6 +37,10 @@ export async function getPublishedActivities({
   categorySlug?: string;
   search?: string;
 }) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("public-activities");
+
   const searchTerm = search?.trim();
   const titleSearch = locale === "en"
     ? {
@@ -74,6 +83,10 @@ export async function getPublishedActivities({
 }
 
 export async function getPublicActivityBySlug(slug: string) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("public-activities", `public-activity:${slug}`);
+
   return prisma.activity.findFirst({
     where: { slug, status: "PUBLISHED" },
     select: {
@@ -99,6 +112,10 @@ export async function getPublicActivityBySlug(slug: string) {
 }
 
 export async function getRelatedPublishedActivities(activityId: string, categoryId: string) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("public-activities");
+
   return prisma.activity.findMany({
     where: { status: "PUBLISHED", categoryId, id: { not: activityId } },
     orderBy: [{ eventDate: { sort: "desc", nulls: "last" } }, { createdAt: "desc" }],
@@ -111,6 +128,59 @@ export async function getRelatedPublishedActivities(activityId: string, category
       eventDate: true,
       coverImage: { select: { secureUrl: true, altTextMy: true, altTextEn: true } },
       category: { select: { nameMy: true, nameEn: true, slug: true } },
+    },
+  });
+}
+
+export async function getFeaturedPublishedActivities(limit = 3) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("public-activities");
+
+  return prisma.activity.findMany({
+    where: { status: "PUBLISHED", isFeatured: true },
+    orderBy: [{ eventDate: { sort: "desc", nulls: "last" } }, { createdAt: "desc" }],
+    take: limit,
+    select: {
+      id: true,
+      slug: true,
+      titleMy: true,
+      titleEn: true,
+      summaryMy: true,
+      summaryEn: true,
+      descriptionMy: true,
+      descriptionEn: true,
+      eventDate: true,
+      coverImage: {
+        select: { secureUrl: true, altTextMy: true, altTextEn: true },
+      },
+      category: { select: { nameMy: true, nameEn: true, slug: true } },
+    },
+  });
+}
+
+export async function getLatestPublishedActivities(limit = 3) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("public-activities");
+
+  return prisma.activity.findMany({
+    where: { status: "PUBLISHED" },
+    orderBy: [{ publishedAt: { sort: "desc", nulls: "last" } }, { eventDate: { sort: "desc", nulls: "last" } }, { createdAt: "desc" }],
+    take: limit,
+    select: {
+      id: true,
+      slug: true,
+      titleMy: true,
+      titleEn: true,
+      summaryMy: true,
+      summaryEn: true,
+      descriptionMy: true,
+      descriptionEn: true,
+      eventDate: true,
+      coverImage: {
+        select: { secureUrl: true, altTextMy: true, altTextEn: true },
+      },
     },
   });
 }

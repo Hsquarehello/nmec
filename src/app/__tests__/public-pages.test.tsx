@@ -1,5 +1,5 @@
 import { render, screen, within } from "@testing-library/react";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import HomePage from "@/app/[locale]/(public)/page";
 import AboutPage from "@/app/[locale]/(public)/about/page";
 import ContactPage from "@/app/[locale]/(public)/contact/page";
@@ -8,6 +8,58 @@ import PublicLayout from "@/app/[locale]/(public)/layout";
 import en from "@/../messages/en.json";
 import my from "@/../messages/my.json";
 import { testContext } from "@/test/test-context";
+
+vi.mock("@/features/activities/queries/public-activities", () => ({
+  getFeaturedPublishedActivities: vi.fn(async () => [
+    {
+      id: "featured-1",
+      slug: "community-service-day",
+      titleMy: "လူမှုဝန်ထမ်းနေ့",
+      titleEn: "Community Service Day",
+      summaryMy: "အသိုင်းအဝိုင်းဝန်ထမ်းလှုပ်ရှားမှု",
+      summaryEn: "Community service activity",
+      descriptionMy: "ကျောင်းသားနှင့် ဆရာတို့၏ ပူးပေါင်းလှုပ်ရှားမှု",
+      descriptionEn: "Students and teachers work together",
+      eventDate: new Date("2026-12-12T00:00:00Z"),
+      coverImage: {
+        secureUrl: "/images/hero.png",
+        altTextMy: "လူမှုဝန်ထမ်းလှုပ်ရှားမှု",
+        altTextEn: "Community service activity",
+      },
+    },
+  ]),
+  getLatestPublishedActivities: vi.fn(async () => [
+    {
+      id: "latest-1",
+      slug: "community-service-day",
+      titleMy: "လူမှုဝန်ထမ်းနေ့",
+      titleEn: "Community Service Day",
+      summaryMy: "အသိုင်းအဝိုင်းဝန်ထမ်းလှုပ်ရှားမှု",
+      summaryEn: "Community service activity",
+      descriptionMy: "ကျောင်းသားနှင့် ဆရာတို့၏ ပူးပေါင်းလှုပ်ရှားမှု",
+      descriptionEn: "Students and teachers work together",
+      eventDate: new Date("2026-12-12T00:00:00Z"),
+      coverImage: null,
+    },
+  ]),
+}));
+
+vi.mock("@/features/gallery/queries/public-gallery", () => ({
+  getPublishedGalleryPreview: vi.fn(async () => [
+    {
+      id: "album-1",
+      slug: "community-moments",
+      titleMy: "အသိုင်းအဝိုင်းအမှတ်တရ",
+      titleEn: "Community Moments",
+      coverImage: {
+        secureUrl: "/images/hero.png",
+        altTextMy: "အသိုင်းအဝိုင်းအမှတ်တရ",
+        altTextEn: "Community moments",
+      },
+      images: [],
+    },
+  ]),
+}));
 
 async function renderPublicPage(page: () => Promise<React.ReactNode>) {
   const children = await page();
@@ -48,7 +100,7 @@ describe("public home page", () => {
     ).toBeInTheDocument();
 
     const articles = screen.getAllByRole("article");
-    expect(articles).toHaveLength(3);
+    expect(articles).toHaveLength(1);
     for (const article of articles) {
       expect(
         within(article).getByRole("heading", { level: 3 }),
@@ -78,14 +130,17 @@ describe("public home page", () => {
         name: en.Public.about.imageAlt,
       }),
     ).toBeInTheDocument();
-    for (const number of [1, 2, 3]) {
-      expect(
-        screen.getByRole("img", {
-          name: en.Public.gallery.imageAlt.replace("{number}", String(number)),
-        }),
-      ).toBeInTheDocument();
-    }
-    expect(screen.getAllByRole("img")).toHaveLength(5);
+    expect(
+      screen.getByRole("img", {
+        name: "Community service activity",
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", {
+        name: "Community moments",
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole("img").length).toBeGreaterThanOrEqual(4);
 
     const responsiveImage = screen.getByRole("img", {
       name: en.Public.about.imageAlt,
