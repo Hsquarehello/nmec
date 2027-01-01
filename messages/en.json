@@ -58,7 +58,11 @@
         "profile": {
           "name": "TBD",
           "role": "Founder and Principal",
-          "biography": "TBD"
+          "biography": "TBD",
+          "imageSrc": "/images/founder-and-principal.png",
+          "imageAlt": "Founder and Principal of Nickel Monastic Education Centre",
+          "imageWidth": 768,
+          "imageHeight": 875
         }
       },
       "approach": {
@@ -186,6 +190,31 @@
       "email": "Email",
       "pending": "TBD",
       "copyright": "All rights reserved."
+    }
+  },
+  "Admin": {
+    "login": {
+      "eyebrow": "ADMINISTRATION",
+      "title": "Administrator Login",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "submitting": "Signing in...",
+      "invalid": "The email or password is incorrect."
+    },
+    "layout": {
+      "title": "Administration",
+      "dashboard": "Dashboard",
+      "activities": "Activities",
+      "categories": "Categories",
+      "gallery": "Gallery",
+      "viewPublicWebsite": "View Public Website",
+      "logout": "Sign out"
+    },
+    "dashboard": {
+      "eyebrow": "ADMIN DASHBOARD",
+      "title": "Administrator Dashboard",
+      "description": "Use the administration area to manage approved school content."
     }
   }
 }

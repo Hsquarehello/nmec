@@ -220,7 +220,18 @@ describe("public About page", () => {
     expect(
       screen.getAllByRole("heading", { level: 3, name: "TBD" }),
     ).toHaveLength(1);
-    expect(screen.getByText(en.Public.aboutPage.leadership.portraitLabel)).toBeInTheDocument();
+    const leadershipImage = screen.getByRole("img", {
+      name: en.Public.aboutPage.leadership.profile.imageAlt,
+    });
+    const leadershipName = screen.getByRole("heading", {
+      level: 3,
+      name: "TBD",
+    });
+    expect(leadershipImage).toBeInTheDocument();
+    expect(
+      leadershipImage.compareDocumentPosition(leadershipName) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
     expect(screen.getAllByText("TBD").length).toBeGreaterThanOrEqual(2);
     expect(
       screen.getByRole("heading", {
@@ -289,7 +300,11 @@ describe("public About page", () => {
     expect(
       screen.getAllByRole("heading", { level: 3, name: "TBD" }),
     ).toHaveLength(1);
-    expect(screen.getByText(my.Public.aboutPage.leadership.portraitLabel)).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", {
+        name: my.Public.aboutPage.leadership.profile.imageAlt,
+      }),
+    ).toBeInTheDocument();
     for (const description of [
       my.Public.aboutPage.history.description,
       my.Public.aboutPage.purpose.mission.description,

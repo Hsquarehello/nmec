@@ -13,21 +13,38 @@ export default async function AboutPage() {
   const locale = await getRootLocale();
   const copy = locale === "my" ? my.Public.aboutPage : en.Public.aboutPage;
   const myCopy = my.Public.aboutPage;
-  const fallbackProfile = (englishProfile: {
-    name: string;
-    role: string;
-    biography: string;
-  }, myanmarProfile: {
-    name: string;
-    role: string;
-    biography: string;
-  }) => ({
-    name: englishProfile.name === "TBD" ? myanmarProfile.name : englishProfile.name,
-    role: englishProfile.role === "TBD" ? myanmarProfile.role : englishProfile.role,
+  const fallbackProfile = (
+    englishProfile: {
+      name: string;
+      role: string;
+      biography: string;
+      imageSrc: string;
+      imageAlt: string;
+      imageWidth: number;
+      imageHeight: number;
+    },
+    myanmarProfile: {
+      name: string;
+      role: string;
+      biography: string;
+      imageSrc: string;
+      imageAlt: string;
+      imageWidth: number;
+      imageHeight: number;
+    },
+  ) => ({
+    name:
+      englishProfile.name === "TBD" ? myanmarProfile.name : englishProfile.name,
+    role:
+      englishProfile.role === "TBD" ? myanmarProfile.role : englishProfile.role,
     biography:
       englishProfile.biography === "TBD"
         ? myanmarProfile.biography
         : englishProfile.biography,
+    imageSrc: englishProfile.imageSrc,
+    imageAlt: englishProfile.imageAlt,
+    imageWidth: englishProfile.imageWidth,
+    imageHeight: englishProfile.imageHeight,
   });
   const leadershipProfile =
     locale === "my"
