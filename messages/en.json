@@ -214,7 +214,30 @@
     "dashboard": {
       "eyebrow": "ADMIN DASHBOARD",
       "title": "Administrator Dashboard",
-      "description": "Use the administration area to manage approved school content."
+      "description": "Use the administration area to manage approved school content.",
+      "overview": "Overview",
+      "metrics": {
+        "publishedActivities": "Published activities",
+        "draftActivities": "Draft activities",
+        "categories": "Categories",
+        "albums": "Gallery albums",
+        "images": "Images"
+      },
+      "shortcuts": {
+        "title": "Quick links",
+        "createActivity": "Create activity",
+        "manageActivities": "Manage activities",
+        "manageCategories": "Manage categories",
+        "manageGallery": "Manage gallery"
+      },
+      "recent": {
+        "title": "Recent activities",
+        "empty": "No activities have been added yet."
+      },
+      "status": {
+        "published": "Published",
+        "draft": "Draft"
+      }
     }
   }
 }

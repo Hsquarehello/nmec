@@ -65,8 +65,7 @@ export function AboutImageSection({
     <section className="bg-[var(--nmec-paper)]">
       <div className="mx-auto grid max-w-[1216px] gap-6 px-6 py-10 lg:grid-cols-2 lg:items-center lg:gap-12 lg:py-[72px] xl:gap-16 xl:px-0">
         <PublicReveal
-          className={`public-image relative h-[220px] md:h-[320px] ${imageOrder}`}
-        >
+          className={`public-image relative h-[220px] md:h-[320px] ${imageOrder}`}>
           <Image
             src={imageSrc}
             alt={imageAlt}
