@@ -5,6 +5,7 @@ import my from "@/../messages/my.json";
 import { Link } from "@/i18n/navigation";
 import { requireAdministrator } from "@/lib/auth/authorization";
 import { LogoutButton } from "@/components/auth/logout-button";
+import { AdminMobileNavigation } from "@/components/layout/admin-mobile-navigation";
 
 export const instant = false;
 
@@ -33,10 +34,20 @@ export default async function ProtectedAdminLayout({
         </div>
       </aside>
       <div className="md:pl-64">
-        <header className="flex h-16 items-center justify-between border-b border-[var(--nmec-border)] bg-[var(--nmec-paper)] px-6">
-          <p className="font-bold">{copy.title}</p>
-          <div className="flex items-center gap-4 text-sm">
-            <Link href="/" className="hidden font-bold text-[var(--nmec-forest)] sm:inline">{copy.viewPublicWebsite}</Link>
+        <header className="relative flex h-16 items-center justify-between border-b border-[var(--nmec-border)] bg-[var(--nmec-paper)] px-4 sm:px-6">
+          <AdminMobileNavigation
+            locale={locale}
+            title={copy.title}
+            dashboard={copy.dashboard}
+            activities={copy.activities}
+            categories={copy.categories}
+            gallery={copy.gallery}
+            viewPublicWebsite={copy.viewPublicWebsite}
+            logout={copy.logout}
+          />
+          <p className="hidden font-bold md:block">{copy.title}</p>
+          <div className="hidden items-center gap-4 text-sm md:flex">
+            <Link href="/" className="font-bold text-[var(--nmec-forest)]">{copy.viewPublicWebsite}</Link>
             <LogoutButton locale={locale} label={copy.logout} />
           </div>
         </header>
