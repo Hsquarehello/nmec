@@ -1349,6 +1349,19 @@ Use Playwright for:
 
 **Objectives:** Implement album lifecycle and image ordering.
 
+**Tasks:**
+
+- Create, edit, publish, unpublish, and delete gallery albums.
+- Manage Myanmar and English album titles, descriptions, slugs, and optional categories.
+- Reject duplicate album slugs and enforce the 40-image album limit.
+- Expose existing image records for localized alt text and caption editing.
+- Set a cover image, reorder images, and remove image records.
+- Normalize persisted image ordering after reorder or removal.
+- Keep unpublished albums out of public gallery queries.
+- Cascade delete album image records; Cloudinary source cleanup is implemented in the upload integration phase.
+
+**Deliverables:** Localized, administrator-only gallery album lifecycle and image metadata/ordering management.
+
 **Acceptance:** Unpublished albums remain private and ordering persists.
 
 ### Phase 9: Image Upload
