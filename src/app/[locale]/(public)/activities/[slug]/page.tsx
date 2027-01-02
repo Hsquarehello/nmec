@@ -105,6 +105,12 @@ export default async function ActivityDetailPage({
                     <dd className="mt-1 text-[var(--nmec-muted)]">{activity.participants}</dd>
                   </div>
                 )}
+                {activity.gradeLevel && (
+                  <div>
+                    <dt className="font-bold text-[var(--nmec-forest)]">{copy.detail.gradeLevel}</dt>
+                    <dd className="mt-1 text-[var(--nmec-muted)]">{activity.gradeLevel}</dd>
+                  </div>
+                )}
               </dl>
             </aside>
           </div>

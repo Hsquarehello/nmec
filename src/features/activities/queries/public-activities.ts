@@ -99,6 +99,7 @@ export async function getPublicActivityBySlug(slug: string) {
       descriptionEn: true,
       eventDate: true,
       participants: true,
+      gradeLevel: true,
       category: { select: { nameMy: true, nameEn: true, slug: true } },
       coverImage: {
         select: { secureUrl: true, altTextMy: true, altTextEn: true, width: true, height: true },

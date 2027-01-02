@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 import { signIn } from "next-auth/react";
 import en from "@/../messages/en.json";
 import my from "@/../messages/my.json";
+import { loginCredentialsSchema } from "@/lib/validation/auth";
 
 export function LoginForm({
   locale,
@@ -22,9 +23,19 @@ export function LoginForm({
     setError("");
 
     const form = new FormData(event.currentTarget);
-    const result = await signIn("credentials", {
+    const credentials = loginCredentialsSchema.safeParse({
       email: String(form.get("email") ?? ""),
       password: String(form.get("password") ?? ""),
+    });
+    if (!credentials.success) {
+      setPending(false);
+      setError(copy.invalid);
+      return;
+    }
+
+    const result = await signIn("credentials", {
+      email: credentials.data.email,
+      password: credentials.data.password,
       callbackUrl,
       redirect: false,
     });

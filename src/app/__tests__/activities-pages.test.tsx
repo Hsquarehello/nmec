@@ -46,6 +46,7 @@ vi.mock("@/features/activities/queries/public-activities", () => ({
           descriptionEn: "Students and teachers work together in a meaningful activity.",
           eventDate: new Date("2026-12-12T00:00:00Z"),
           participants: "Students and teachers",
+          gradeLevel: "Middle School",
           category: {
             slug: "community",
             nameMy: "အသိုင်းအဝိုင်း",
@@ -101,6 +102,8 @@ describe("public Activities pages", () => {
     expect(main.getByRole("heading", { level: 1, name: "Community Service Day" })).toBeInTheDocument();
     expect(main.getByText("Students and teachers work together in a meaningful activity.")).toBeInTheDocument();
     expect(main.getByText("Students and teachers")).toBeInTheDocument();
+    expect(main.getByText("Middle School")).toBeInTheDocument();
+    expect(main.getByText(en.Public.activitiesPage.detail.gradeLevel)).toBeInTheDocument();
     expect(main.getByRole("img", { name: "Community service activity" })).toBeInTheDocument();
   });
 

@@ -114,7 +114,8 @@
       "detail": {
         "back": "Back to Activities",
         "photos": "Activity Photos",
-        "related": "Related Activities"
+        "related": "Related Activities",
+        "gradeLevel": "Grade or learner group"
       }
     },
     "galleryPage": {
@@ -237,6 +238,73 @@
       "status": {
         "published": "Published",
         "draft": "Draft"
+      }
+    },
+    "activities": {
+      "title": "Activities",
+      "description": "Create and maintain localized school activity content.",
+      "create": "Create activity",
+      "search": "Search title or slug",
+      "searchButton": "Search",
+      "statusFilter": "Status",
+      "allStatuses": "All statuses",
+      "empty": "No activities match this view.",
+      "category": "Category",
+      "eventDate": "Event date",
+      "updated": "Updated",
+      "edit": "Edit",
+      "publish": "Publish",
+      "unpublish": "Unpublish",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {pages}",
+      "published": "Published",
+      "draft": "Draft",
+      "newTitle": "Create activity",
+      "editTitle": "Edit activity",
+      "formDescription": "Myanmar title, description, and event date are required to publish. Drafts can be saved while incomplete.",
+      "titleMy": "Title (Myanmar)",
+      "titleEn": "Title (English, optional)",
+      "slug": "URL slug",
+      "slugHint": "Leave blank to generate from the English title, or enter a lowercase URL slug.",
+      "summaryMy": "Summary (Myanmar, optional)",
+      "summaryEn": "Summary (English, optional)",
+      "descriptionMy": "Description (Myanmar)",
+      "descriptionEn": "Description (English, optional)",
+      "date": "Event date",
+      "participants": "Participants (optional)",
+      "gradeLevel": "Grade or learner group (optional)",
+      "selectCategory": "Select a category",
+      "status": "Save as",
+      "draftOption": "Draft",
+      "publishedOption": "Published",
+      "featured": "Feature this activity",
+      "mediaNotice": "Image selection and uploads will be added with the media integration phase.",
+      "save": "Save activity",
+      "saving": "Saving...",
+      "cancel": "Cancel",
+      "confirmDelete": "Delete this activity? This cannot be undone.",
+      "delete": "Delete activity",
+      "deleting": "Deleting...",
+      "errors": {
+        "titleRequired": "Enter the Myanmar title.",
+        "titleTooLong": "Titles must be 160 characters or fewer.",
+        "descriptionRequired": "Enter the Myanmar description.",
+        "descriptionTooLong": "Descriptions must be 10,000 characters or fewer.",
+        "englishFieldTooLong": "Summaries must be 280 characters or fewer.",
+        "slugInvalid": "Use lowercase letters, numbers, and single hyphens in the slug.",
+        "slugRequired": "Enter a URL slug; Myanmar titles alone cannot generate one.",
+        "slugTooLong": "The URL slug must be 120 characters or fewer.",
+        "slugTaken": "That URL slug is already in use.",
+        "dateInvalid": "Enter a valid event date.",
+        "dateRequiredForPublish": "An event date is required to publish.",
+        "categoryRequired": "Select a category.",
+        "categoryUnavailable": "That category is no longer available.",
+        "statusInvalid": "Select a valid publication status.",
+        "participantsTooLong": "Participants must be 160 characters or fewer.",
+        "gradeLevelTooLong": "Grade or learner group must be 160 characters or fewer.",
+        "notFound": "This activity could not be found.",
+        "publishFieldsRequired": "Complete the required Myanmar content and event date before publishing."
       }
     }
   }

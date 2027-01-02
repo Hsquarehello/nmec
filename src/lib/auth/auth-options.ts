@@ -4,6 +4,7 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import { prisma } from "@/lib/db/prisma";
 import { verifyPassword } from "@/lib/auth/password";
 import { checkLoginAttempt, recordFailedLogin, resetLoginAttempts } from "@/lib/auth/login-throttle";
+import { loginCredentialsSchema } from "@/lib/validation/auth";
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -14,12 +15,14 @@ export const authOptions: NextAuthOptions = {
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
-        const email = credentials?.email?.trim().toLowerCase();
-        const password = credentials?.password;
-
-        if (!email || !password || password.length > 1024) {
+        const parsed = loginCredentialsSchema.safeParse({
+          email: credentials?.email ?? "",
+          password: credentials?.password ?? "",
+        });
+        if (!parsed.success) {
           return null;
         }
+        const { email, password } = parsed.data;
 
         if (!checkLoginAttempt(email)) {
           return null;

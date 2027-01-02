@@ -333,9 +333,16 @@ Requirements:
 - Draft activity count
 - Category count
 - Gallery album count
-- Image count
+- Total image count across activity and gallery images
 - Shortcuts to create and manage content
-- Recent activities
+- The five most recently created activities, with localized title, publication status, and creation date
+- A localized empty state when there are no activities
+
+Current implementation behavior:
+
+- Counts include all categories, gallery albums, and image records regardless of active or publication status; activity counts are split by `PUBLISHED` and `DRAFT`.
+- English recent-activity titles fall back to the Myanmar title when an English title is missing.
+- Shortcuts link to activity creation and management, category management, and gallery management. Category and gallery destinations remain dependent on their respective management routes being implemented.
 
 #### FR-ADM-03: Activity Management
 
@@ -642,6 +649,7 @@ Purpose: Store activities and school events.
 | `summaryEn` | String | No | |
 | `eventDate` | DateTime | Optional for `DRAFT`; required for `PUBLISHED` | |
 | `participants` | String | No | |
+| `gradeLevel` | String | No | Grade or learner group |
 | `status` | Enum | Yes | `DRAFT` or `PUBLISHED` |
 | `isFeatured` | Boolean | Yes | Default false |
 | `categoryId` | Foreign key | Yes | MVP decision |
@@ -1318,6 +1326,16 @@ Use Playwright for:
 ### Phase 6: Admin Dashboard
 
 **Objectives:** Display operational counts and shortcuts.
+
+**Tasks:**
+
+- Display published and draft activity counts, category and gallery album counts, and the total of activity and gallery image records.
+- Show the five newest activities with localized title, status, and creation date, including an empty state.
+- Provide shortcuts to activity creation and management, category management, and gallery management.
+- Localize dashboard labels and states in Myanmar and English.
+- Enforce administrator authorization in the dashboard data-access layer.
+
+**Deliverables:** Localized, administrator-only dashboard with database-backed counts, recent activities, and management shortcuts.
 
 **Acceptance:** Counts match database state and remain admin-only.
 

@@ -461,5 +461,8 @@ describe("public page translations", () => {
       });
 
     expect(flattenKeys(en.Public).sort()).toEqual(flattenKeys(my.Public).sort());
+    expect(flattenKeys(en.Admin.activities).sort()).toEqual(
+      flattenKeys(my.Admin.activities).sort(),
+    );
   });
 });
