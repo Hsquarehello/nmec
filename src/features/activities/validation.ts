@@ -2,6 +2,7 @@ import {
   activityFormSchema,
   activityLimits,
 } from "@/features/activities/activity-schema";
+import { slugFromTitle as normalizeSlug } from "@/lib/validation/common";
 
 export { activityLimits };
 
@@ -54,14 +55,7 @@ function value(formData: FormData, key: string) {
 }
 
 export function slugFromTitle(title: string) {
-  return title
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, activityLimits.slug)
-    .replace(/-+$/g, "");
+  return normalizeSlug(title).slice(0, activityLimits.slug);
 }
 
 export function parseActivityFormData(formData: FormData): ActivityValidationResult {

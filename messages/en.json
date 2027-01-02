@@ -306,6 +306,41 @@
         "notFound": "This activity could not be found.",
         "publishFieldsRequired": "Complete the required Myanmar content and event date before publishing."
       }
+    },
+    "categories": {
+      "title": "Categories",
+      "description": "Create and maintain activity categories.",
+      "create": "Create category",
+      "search": "Search name or slug",
+      "searchButton": "Search",
+      "empty": "No categories match this view.",
+      "activityCount": "{count} activities",
+      "active": "Active",
+      "inactive": "Inactive",
+      "edit": "Edit",
+      "newTitle": "Create category",
+      "editTitle": "Edit category",
+      "formDescription": "Myanmar name is required. English name is optional.",
+      "nameMy": "Name (Myanmar)",
+      "nameEn": "Name (English, optional)",
+      "slug": "URL slug",
+      "slugHint": "Leave blank to generate from the name, or enter a lowercase URL slug.",
+      "save": "Save category",
+      "saving": "Saving...",
+      "cancel": "Cancel",
+      "delete": "Delete category",
+      "deleting": "Deleting...",
+      "confirmDelete": "Delete this category? This cannot be undone.",
+      "errors": {
+        "nameRequired": "Enter the Myanmar category name.",
+        "nameTooLong": "Names must be 160 characters or fewer.",
+        "slugInvalid": "Use lowercase letters, numbers, and single hyphens in the slug.",
+        "slugRequired": "Enter a URL slug.",
+        "slugTooLong": "The URL slug must be 120 characters or fewer.",
+        "slugTaken": "That URL slug is already in use.",
+        "notFound": "This category could not be found.",
+        "categoryInUse": "This category is used by {count} activities and cannot be deleted."
+      }
     }
   }
 }
